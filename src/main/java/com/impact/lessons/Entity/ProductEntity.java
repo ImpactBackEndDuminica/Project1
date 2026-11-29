@@ -17,7 +17,7 @@ import java.math.BigDecimal;
 public class ProductEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private  Long Id;
+    private Long Id;
 
     @Column(nullable = false)
     private String Name;

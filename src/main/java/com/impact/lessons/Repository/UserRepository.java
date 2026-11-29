@@ -1,35 +1,19 @@
 package com.impact.lessons.Repository;
 
+import com.impact.lessons.Entity.UserEntity;
 import com.impact.lessons.Model.UserModel;
+import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
-public class UserRepository {
-    List<String> userList = new ArrayList<>(List.of(
-            "john_doe",
-            "alice_smith",
-            "michael_brown",
-            "emma_wilson",
-            "david_jones",
-            "sophia_miller",
-            "robert_taylor",
-            "olivia_davis",
-            "daniel_martin",
-            "isabella_anderson"
-    ));
+public interface UserRepository extends JpaRepository<UserEntity, Long> {
+    Optional<UserEntity> findByEmail(String email);
 
-    List<UserModel> actualUserList = new ArrayList<>();
+    boolean existsByEmail(String email);
 
 
-    public List<String> getUserList(){
-        return userList;
-    }
-
-    public  UserModel saveUser(UserModel user){
-        actualUserList.add(user);
-        userList.add(user.getUsername());
-        return user;
     }
 
 }
