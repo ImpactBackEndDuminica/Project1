@@ -1,5 +1,6 @@
 package com.impact.lessons.Entity;
 
+import com.impact.lessons.Enums.Role;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;

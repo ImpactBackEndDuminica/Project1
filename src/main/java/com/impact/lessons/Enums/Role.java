@@ -1,4 +1,4 @@
-package com.impact.lessons.Entity;
+package com.impact.lessons.Enums;
 
 public enum Role {
     ADMIN,
