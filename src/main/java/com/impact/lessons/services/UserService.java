@@ -1,198 +1,49 @@
 package com.impact.lessons.services;
 
 import com.impact.lessons.Entity.UserEntity;
-import com.impact.lessons.Model.UserModel;
+import com.impact.lessons.Enums.Role;
 import com.impact.lessons.Repository.UserRepository;
-import org.springframework.data.domain.Example;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
-import org.springframework.data.repository.query.FluentQuery;
+import com.impact.lessons.dto.UserRequestDTO;
+import com.impact.lessons.dto.UserResponseDTO;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
-import java.util.Optional;
-import java.util.function.Function;
 
 @Service
 public class UserService {
-    UserRepository userRepository = new UserRepository() {
-        @Override
-        public Optional<UserEntity> findByEmail(String email) {
-            return Optional.empty();
-        }
 
-        @Override
-        public boolean existsByEmail(String email) {
-            return false;
-        }
+    private final UserRepository userRepository;
 
-        @Override
-        public void flush() {
-
-        }
-
-        @Override
-        public <S extends UserEntity> S saveAndFlush(S entity) {
-            return null;
-        }
-
-        @Override
-        public <S extends UserEntity> List<S> saveAllAndFlush(Iterable<S> entities) {
-            return List.of();
-        }
-
-        @Override
-        public void deleteAllInBatch(Iterable<UserEntity> entities) {
-
-        }
-
-        @Override
-        public void deleteAllByIdInBatch(Iterable<Long> longs) {
-
-        }
-
-        @Override
-        public void deleteAllInBatch() {
-
-        }
-
-        @Override
-        public UserEntity getOne(Long aLong) {
-            return null;
-        }
-
-        @Override
-        public UserEntity getById(Long aLong) {
-            return null;
-        }
-
-        @Override
-        public UserEntity getReferenceById(Long aLong) {
-            return null;
-        }
-
-        @Override
-        public <S extends UserEntity> List<S> findAll(Example<S> example) {
-            return List.of();
-        }
-
-        @Override
-        public <S extends UserEntity> List<S> findAll(Example<S> example, Sort sort) {
-            return List.of();
-        }
-
-        @Override
-        public <S extends UserEntity> List<S> saveAll(Iterable<S> entities) {
-            return List.of();
-        }
-
-        @Override
-        public List<UserEntity> findAll() {
-            return List.of();
-        }
-
-        @Override
-        public List<UserEntity> findAllById(Iterable<Long> longs) {
-            return List.of();
-        }
-
-        @Override
-        public <S extends UserEntity> S save(S entity) {
-            return null;
-        }
-
-        @Override
-        public Optional<UserEntity> findById(Long aLong) {
-            return Optional.empty();
-        }
-
-        @Override
-        public boolean existsById(Long aLong) {
-            return false;
-        }
-
-        @Override
-        public long count() {
-            return 0;
-        }
-
-        @Override
-        public void deleteById(Long aLong) {
-
-        }
-
-        @Override
-        public void delete(UserEntity entity) {
-
-        }
-
-        @Override
-        public void deleteAllById(Iterable<? extends Long> longs) {
-
-        }
-
-        @Override
-        public void deleteAll(Iterable<? extends UserEntity> entities) {
-
-        }
-
-        @Override
-        public void deleteAll() {
-
-        }
-
-        @Override
-        public List<UserEntity> findAll(Sort sort) {
-            return List.of();
-        }
-
-        @Override
-        public Page<UserEntity> findAll(Pageable pageable) {
-            return null;
-        }
-
-        @Override
-        public <S extends UserEntity> Optional<S> findOne(Example<S> example) {
-            return Optional.empty();
-        }
-
-        @Override
-        public <S extends UserEntity> Page<S> findAll(Example<S> example, Pageable pageable) {
-            return null;
-        }
-
-        @Override
-        public <S extends UserEntity> long count(Example<S> example) {
-            return 0;
-        }
-
-        @Override
-        public <S extends UserEntity> boolean exists(Example<S> example) {
-            return false;
-        }
-
-        @Override
-        public <S extends UserEntity, R> R findBy(Example<S> example, Function<FluentQuery.FetchableFluentQuery<S>, R> queryFunction) {
-            return null;
-        }
-    };
-
-    public List<String> getAllUsers(){
-        return userRepository.g();
+    public UserService(UserRepository userRepository) {
+        this.userRepository = userRepository;
     }
 
-    public UserModel createUser(UserModel user) {
-        if(user.getPassword().length() < 8){
-            user.setPassword("invalid data");
-            return user;
-        } else if (user.getUsername().length()<=3) {
-
-            user.setUsername("invalid data");
-            return user;
-        }else{
-            return userRepository.saveUser(user);
-
+    public List<UserResponseDTO> getAllUsers() {
+        return userRepository.findAll().stream()
+                .map(this::toResponse)
+                .toList();
     }
+
+    public UserResponseDTO createUser(UserRequestDTO request) {
+        if (userRepository.existsByEmail(request.email())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Email already in use");
+        }
+
+        UserEntity user = new UserEntity();
+        user.setFullName(request.firstName() + " " + request.lastName());
+        user.setEmail(request.email());
+        user.setPassword(request.password());
+        user.setRole(Role.USER);
+
+        return toResponse(userRepository.save(user));
+    }
+
+    private UserResponseDTO toResponse(UserEntity user) {
+        String[] name = user.getFullName().split(" ", 2);
+        String firstName = name[0];
+        String lastName = name.length > 1 ? name[1] : "";
+        return new UserResponseDTO(user.getId(), firstName, lastName, user.getEmail(), user.getRole());
     }
 }
