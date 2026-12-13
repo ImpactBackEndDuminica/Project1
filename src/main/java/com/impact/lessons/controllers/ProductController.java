@@ -1,6 +1,8 @@
 package com.impact.lessons.controllers;
 
+import com.impact.lessons.Entity.ProductEntity;
 import com.impact.lessons.dto.ProductResponseDTO;
+import com.impact.lessons.services.ProductService;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
@@ -17,19 +19,19 @@ public class ProductController {
     }
 
     @GetMapping("/all")
-    public List<ProductResponseDTO> getAllProducts(){
+    public List<ProductEntity> getAllProducts(){
         return  productService.getAllProducts();
 
     }
 
     @GetMapping("/{id}")
-    public  ProductResponseDTO getProductsById(@PathVariable long id){
-        return  productService.getProductsById(id);
+    public  ProductEntity getProductsById(@PathVariable long id){
+        return  productService.getProductById(id);
 
     }
     @GetMapping("/category/{id}")
-    public  List<ProductResponseDTO> getProductsByCategory(@PathVariable long idCategory){
-        return  productService.getProductsByCategory(idCategory);
+    public  List<ProductEntity> getProductsByCategory(@PathVariable String category){
+        return  productService.getProductsByCategory(category);
 
     }
 
