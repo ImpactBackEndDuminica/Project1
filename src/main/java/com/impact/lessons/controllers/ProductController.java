@@ -1,7 +1,10 @@
 package com.impact.lessons.controllers;
 
+import com.impact.lessons.dto.ProductResponseDTO;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/product")
@@ -14,7 +17,7 @@ public class ProductController {
     }
 
     @GetMapping("/all")
-    public  List<ProductResponseDTO> getAllProducts(){
+    public List<ProductResponseDTO> getAllProducts(){
         return  productService.getAllProducts();
 
     }
