@@ -32,7 +32,8 @@ public class UserService {
         }
 
         UserEntity user = new UserEntity();
-        user.setFullName(request.firstName() + " " + request.lastName());
+        user.setFirstName(request.firstName());
+        user.setLastName(request.lastName());
         user.setEmail(request.email());
         user.setPassword(request.password());
         user.setRole(Role.USER);
@@ -41,9 +42,6 @@ public class UserService {
     }
 
     private UserResponseDTO toResponse(UserEntity user) {
-        String[] name = user.getFullName().split(" ", 2);
-        String firstName = name[0];
-        String lastName = name.length > 1 ? name[1] : "";
-        return new UserResponseDTO(user.getId(), firstName, lastName, user.getEmail(), user.getRole());
+        return new UserResponseDTO(user.getId(), user.getFirstName(), user.getLastName(), user.getEmail(), user.getRole());
     }
 }

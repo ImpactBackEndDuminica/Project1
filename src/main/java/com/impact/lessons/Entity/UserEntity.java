@@ -1,5 +1,6 @@
 package com.impact.lessons.Entity;
 
+
 import com.impact.lessons.Enums.Role;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -19,7 +20,10 @@ public class UserEntity {
     private Long Id;
 
     @Column(nullable = false)
-    private String FullName;
+    private String firstName;
+
+    @Column(nullable = false)
+    private String lastName;
 
     @Column(nullable = false, unique = true)
     private String email;

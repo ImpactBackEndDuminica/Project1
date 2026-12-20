@@ -29,7 +29,7 @@ public class ProductController {
         return  productService.getProductById(id);
 
     }
-    @GetMapping("/category/{id}")
+    @GetMapping("/category/{category}")
     public  List<ProductEntity> getProductsByCategory(@PathVariable String category){
         return  productService.getProductsByCategory(category);
 

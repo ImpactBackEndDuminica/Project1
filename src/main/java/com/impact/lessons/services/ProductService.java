@@ -5,7 +5,9 @@ import com.impact.lessons.Repository.CartRepository;
 import com.impact.lessons.Repository.OrderRepository;
 import com.impact.lessons.Repository.ProductRepository;
 import com.impact.lessons.dto.ProductResponseDTO;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -21,7 +23,8 @@ public class ProductService {
         return  productRepository.findAll();
     }
     public ProductEntity getProductById(Long id){
-        return productRepository.getReferenceById(id);
+        return productRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Product not found"));
     }
     public List<ProductEntity> getProductsByCategory(String category){
         return productRepository.findByCategory(category);
