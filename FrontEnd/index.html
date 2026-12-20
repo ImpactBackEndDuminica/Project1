@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Shop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Test page</h1>
+
+    <section>
+        <h2>Product - list all</h2>
+        <button onclick="loadAllProducts()">Load all products</button>
+        <div id="productAll"></div>
+    </section>
+    
+
+    <section>
+        <h2>Product by ID</h2>
+        <div class="row">
+            <div>
+                <label for="productId">Product Id</label>
+                <input type="number" id="productId" min="1">
+            </div>
+            <button onclick="loadProductsById()">Find</button>
+        </div>
+        <div id="productsById"></div>
+    </section>
+
+    <section>
+        <h2>Products by Category</h2>
+        <div class="row">'
+            <div>
+                <label for="category">category</label>
+                <input type="text" id="category">
+            </div>
+            <button onclick="loadProductsByCategory()">Find</button>
+        </div>
+        <div id="productsByCategory"></div>
+
+        </div>
+    </section>
+
+
+    <section>
+        <h2>users - create</h2>
+        <div class="row">
+            <div>
+                <label for="firstName">FirstName</label>
+                <input type="text" id="firstName">
+            </div>
+              <div>
+                <label for="firstName">LastName</label>
+                <input type="text" id="lastName">
+            </div>
+              <div>
+                <label for="email">email</label>
+                <input type="email" id="email">
+            </div>
+        </div>
+    </section>
+
+
+    <section>
+        <h2>users - list all</h2>
+        <button onclick="loadAllUsers()">Load All users</button>
+        <div id="usersAll"></div>
+    </section>
+    <script src="app.js"></script>
+</body>
+</html>
